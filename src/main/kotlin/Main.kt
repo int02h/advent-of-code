@@ -1,7 +1,7 @@
 import org.reflections.Reflections
 
 fun main() {
-    val year = 2026
+    val year = 2017
     val reflections = Reflections("aoc${year}")
     val cls = reflections.getSubTypesOf(AocDay2::class.java)
         .maxBy { it.simpleName.dropWhile { ch -> !ch.isDigit() }.toInt() }
