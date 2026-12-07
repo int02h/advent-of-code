@@ -11,3 +11,13 @@ fun String.findAllNumbers(): List<Int> {
     }
     return result
 }
+
+fun String.findAllSignedNumbers(): List<Int> {
+    val result = mutableListOf<Int>()
+    val pattern = Pattern.compile("([+-]?\\d+)")
+    val matcher = pattern.matcher(this)
+    while (matcher.find()) {
+        result += matcher.group().toInt()
+    }
+    return result
+}
